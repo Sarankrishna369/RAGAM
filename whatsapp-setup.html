@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Business Catalog Setup - Ragam Electricals</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .setup-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .setup-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #25d366;
+        }
+        .config-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #25d366;
+        }
+        .test-button {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 8px;
+            transition: all 0.3s ease;
+        }
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-success { background: #10b981; }
+        .status-warning { background: #f59e0b; }
+        .status-error { background: #ef4444; }
+    </style>
+</head>
+<body>
+    <div class="setup-container">
+        <div class="setup-header">
+            <h1><i class="fab fa-whatsapp"></i> WhatsApp Business Catalog Setup</h1>
+            <p>Configure and test your WhatsApp Business catalog integration</p>
+        </div>
+
+        <div class="config-section">
+            <h3>📱 Current Configuration</h3>
+            <p><strong>Business Number:</strong> <span id="current-number">919846297558</span></p>
+            <p><strong>Catalog Enabled:</strong> <span id="catalog-status">✅ Yes</span></p>
+            <p><strong>URL Format:</strong> <span id="url-format">Format 1 (wa.me/c/)</span></p>
+            <p><strong>Show Popup:</strong> <span id="popup-status">✅ Yes</span></p>
+        </div>
+
+        <div class="config-section">
+            <h3>🧪 Test Catalog URLs</h3>
+            <p>Click the buttons below to test different WhatsApp catalog URL formats:</p>
+            
+            <button class="test-button" onclick="testCatalogURL(1)">
+                <i class="fas fa-external-link-alt"></i>
+                Test Format 1: wa.me/c/
+            </button>
+            
+            <button class="test-button" onclick="testCatalogURL(2)">
+                <i class="fas fa-external-link-alt"></i>
+                Test Format 2: wa.me/catalog/
+            </button>
+            
+            <button class="test-button" onclick="testCatalogURL(3)">
+                <i class="fas fa-external-link-alt"></i>
+                Test Format 3: business.whatsapp.com/catalog/
+            </button>
+
+            <div style="margin-top: 1rem;">
+                <small><strong>Note:</strong> The format that opens your WhatsApp Business catalog is the one you should use.</small>
+            </div>
+        </div>
+
+        <div class="config-section">
+            <h3>⚙️ Configuration Instructions</h3>
+            <p>To update your WhatsApp Business settings, edit the <code>cart.js</code> file:</p>
+            
+            <div class="code-block">
+const WHATSAPP_CONFIG = {
+    businessNumber: "919846297558", // ← Change this to your number
+    catalogEnabled: true,            // ← Set to false if no catalog
+    showPopup: true,                // ← Set to false for direct redirect
+    catalogUrlFormat: 1             // ← Use the format that works (1, 2, or 3)
+};
+            </div>
+        </div>
+
+        <div class="config-section">
+            <h3>📋 Setup Checklist</h3>
+            <div style="margin: 1rem 0;">
+                <div><span class="status-indicator status-warning"></span> Set up WhatsApp Business account</div>
+                <div><span class="status-indicator status-warning"></span> Create product catalog in WhatsApp Business</div>
+                <div><span class="status-indicator status-warning"></span> Update business number in cart.js</div>
+                <div><span class="status-indicator status-warning"></span> Test catalog URL formats</div>
+                <div><span class="status-indicator status-warning"></span> Configure popup preferences</div>
+            </div>
+        </div>
+
+        <div class="config-section">
+            <h3>🔗 Useful Links</h3>
+            <ul>
+                <li><a href="https://business.whatsapp.com/" target="_blank">WhatsApp Business</a></li>
+                <li><a href="https://faq.whatsapp.com/general/chats/how-to-create-a-catalog" target="_blank">How to Create a Catalog</a></li>
+                <li><a href="https://developers.facebook.com/docs/whatsapp/business-management-api/guides/catalog" target="_blank">Catalog API Documentation</a></li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <button class="test-button" onclick="window.location.href='index.html'">
+                <i class="fas fa-home"></i>
+                Back to Website
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function testCatalogURL(format) {
+            const businessNumber = "919846297558"; // Update this to match your number
+            let catalogURL;
+            let formatName;
+
+            switch (format) {
+                case 1:
+                    catalogURL = `https://wa.me/c/${businessNumber}`;
+                    formatName = "Format 1 (wa.me/c/)";
+                    break;
+                case 2:
+                    catalogURL = `https://wa.me/catalog/${businessNumber}`;
+                    formatName = "Format 2 (wa.me/catalog/)";
+                    break;
+                case 3:
+                    catalogURL = `https://business.whatsapp.com/catalog/${businessNumber}`;
+                    formatName = "Format 3 (business.whatsapp.com/catalog/)";
+                    break;
+            }
+
+            console.log(`Testing ${formatName}: ${catalogURL}`);
+            
+            // Show notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #25d366;
+                color: white;
+                padding: 12px 20px;
+                border-radius: 8px;
+                z-index: 10000;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            `;
+            notification.innerHTML = `<i class="fas fa-external-link-alt"></i> Testing ${formatName}...`;
+            document.body.appendChild(notification);
+
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+
+            // Open the URL
+            window.open(catalogURL, '_blank');
+        }
+
+        // Load current configuration
+        document.addEventListener('DOMContentLoaded', function() {
+            // This would normally read from your cart.js configuration
+            // For demo purposes, showing static values
+            console.log('WhatsApp Business Catalog Setup Tool Loaded');
+        });
+    </script>
+</body>
+</html>

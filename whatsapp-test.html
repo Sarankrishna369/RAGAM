@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Integration Test - Ragam Electricals</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div style="padding: 40px; max-width: 800px; margin: 0 auto;">
+        <h1>WhatsApp Integration Test</h1>
+        <p>Click the buttons below to test the WhatsApp "Ask about this product" functionality:</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 30px;">
+            
+            <!-- Test Product 1 -->
+            <div class="product-card" style="border: 1px solid #ddd; padding: 20px; border-radius: 8px;">
+                <h3>LED Bulb 9W</h3>
+                <p>Energy efficient LED bulb with warm white light</p>
+                <div class="product-offer">
+                    <span class="offer-text">Best Price Available</span>
+                </div>
+                <button class="buy-now-btn" onclick="buyNow('LED Bulb 9W', 0, 1)">
+                    <i class="fab fa-whatsapp"></i>
+                    Buy Now
+                </button>
+            </div>
+
+            <!-- Test Product 2 -->
+            <div class="product-card" style="border: 1px solid #ddd; padding: 20px; border-radius: 8px;">
+                <h3>Ceiling Fan 48"</h3>
+                <p>High-speed ceiling fan with remote control</p>
+                <div class="product-offer">
+                    <span class="offer-text">Special Offer Available</span>
+                </div>
+                <button class="buy-now-btn" onclick="buyNow('Ceiling Fan 48', 0, 2)">
+                    <i class="fab fa-whatsapp"></i>
+                    Buy Now
+                </button>
+            </div>
+
+            <!-- Test Product 3 -->
+            <div class="product-card" style="border: 1px solid #ddd; padding: 20px; border-radius: 8px;">
+                <h3>Modular Switchboard</h3>
+                <p>Premium quality modular electrical switchboard</p>
+                <div class="product-offer">
+                    <span class="offer-text">Great Deal Available</span>
+                </div>
+                <button class="buy-now-btn" onclick="buyNow('Modular Switchboard', 0, 3)">
+                    <i class="fab fa-whatsapp"></i>
+                    Buy Now
+                </button>
+            </div>
+
+        </div>
+
+        <div style="margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+            <h3>How it works:</h3>
+            <ol>
+                <li>Click any "Buy Now" button above</li>
+                <li>A popup will appear with two options:
+                    <ul>
+                        <li><strong>"View Full Catalog"</strong> - Opens WhatsApp Business catalog</li>
+                        <li><strong>"Ask About This Product"</strong> - Opens WhatsApp chat with pre-filled message about the specific product</li>
+                    </ul>
+                </li>
+                <li>The "Ask About This Product" option will redirect to WhatsApp with a detailed message including:
+                    <ul>
+                        <li>Product name</li>
+                        <li>Request for pricing and availability</li>
+                        <li>Request to see the complete catalog</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div style="margin-top: 20px; padding: 20px; background: #e8f5e8; border-radius: 8px;">
+            <h4><i class="fab fa-whatsapp" style="color: #25d366;"></i> WhatsApp Configuration:</h4>
+            <p><strong>Business Number:</strong> +91 9846297558</p>
+            <p><strong>Catalog Enabled:</strong> Yes</p>
+            <p><strong>Message Format:</strong> Detailed product inquiry with catalog request</p>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <a href="index.html" style="display: inline-block; padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 5px;">
+                ← Back to Main Site
+            </a>
+        </div>
+    </div>
+
+    <script src="cart.js"></script>
+</body>
+</html>

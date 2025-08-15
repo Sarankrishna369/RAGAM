@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal WhatsApp Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .btn {
+            background: #25d366;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 15px auto;
+        }
+        .btn:hover {
+            background: #128c7e;
+        }
+        .btn-blue {
+            background: #007bff;
+        }
+        .btn-blue:hover {
+            background: #0056b3;
+        }
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Minimal WhatsApp Test</h1>
+        <p>Testing the exact same functionality as your main website.</p>
+        
+        <div id="log" class="log">
+            <div>Debug log will appear here...</div>
+        </div>
+        
+        <h3>Test 1: Direct WhatsApp Link</h3>
+        <button class="btn" onclick="testDirectWhatsApp()">
+            📱 Direct WhatsApp (Should Work)
+        </button>
+        
+        <h3>Test 2: Popup with WhatsApp Options</h3>
+        <button class="btn btn-blue" onclick="testPopup()">
+            🔄 Test Popup (Like Your Website)
+        </button>
+        
+        <h3>Test 3: Exact Product Button Simulation</h3>
+        <button class="btn" onclick="buyNow('LED Bulb 9W', 0, 1)">
+            🛒 Buy Now (Exact Same Function)
+        </button>
+        
+        <div style="margin-top: 30px; padding: 15px; background: #fff3cd; border-radius: 8px;">
+            <p><strong>Instructions:</strong></p>
+            <ol style="text-align: left;">
+                <li>Click "Direct WhatsApp" - should open WhatsApp immediately</li>
+                <li>Click "Test Popup" - should show popup, then click "Ask About This Product"</li>
+                <li>Click "Buy Now" - should work exactly like your website</li>
+                <li>Watch the debug log for any errors</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function log(message) {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(message);
+        }
+        
+        function testDirectWhatsApp() {
+            log("🧪 Testing direct WhatsApp link...");
+            const message = "Hi! I'm interested in your electrical products. Please provide more information.";
+            const url = `https://wa.me/919846297558?text=${encodeURIComponent(message)}`;
+            log(`📱 Opening URL: ${url}`);
+            
+            try {
+                const opened = window.open(url, '_blank');
+                if (opened) {
+                    log("✅ WhatsApp opened successfully");
+                } else {
+                    log("❌ Failed to open WhatsApp - trying fallback");
+                    window.location.href = url;
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`);
+            }
+        }
+        
+        function testPopup() {
+            log("🔄 Testing popup functionality...");
+            showSimpleWhatsAppPopup("Test Product from Popup");
+        }
+        
+        // Exact same function as in your main website
+        function buyNow(productName, price, productId) {
+            log(`🛒 buyNow called: ${productName}, ${price}, ${productId}`);
+            showSimpleWhatsAppPopup(productName);
+        }
+        
+        // Exact same popup function as in your main website
+        function showSimpleWhatsAppPopup(productName) {
+            log(`Creating popup for: ${productName}`);
+            
+            // Remove existing popup
+            const existing = document.querySelector('.simple-whatsapp-popup');
+            if (existing) {
+                existing.remove();
+                log("Removed existing popup");
+            }
+            
+            // Create popup
+            const popup = document.createElement('div');
+            popup.className = 'simple-whatsapp-popup';
+            popup.style.cssText = `
+                position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+                background: rgba(0,0,0,0.7); z-index: 10000;
+                display: flex; align-items: center; justify-content: center;
+            `;
+            
+            popup.innerHTML = `
+                <div style="background: white; padding: 30px; border-radius: 15px; max-width: 400px; width: 90%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                    <h3 style="color: #25d366; margin: 0 0 15px 0;">📱 Shop via WhatsApp</h3>
+                    <h4 style="margin: 0 0 10px 0; color: #333;">${productName}</h4>
+                    <p style="color: #666; margin: 0 0 25px 0;">Choose how you'd like to shop with us:</p>
+                    
+                    <button id="catalog-btn" style="background: #25d366; color: white; border: none; padding: 14px 20px; border-radius: 8px; cursor: pointer; width: 100%; margin-bottom: 12px; font-size: 16px; font-weight: 600;">
+                        🏪 View Full Catalog
+                    </button>
+                    
+                    <button id="inquiry-btn" style="background: #007bff; color: white; border: none; padding: 14px 20px; border-radius: 8px; cursor: pointer; width: 100%; margin-bottom: 12px; font-size: 16px; font-weight: 600;">
+                        💬 Ask About This Product
+                    </button>
+                    
+                    <button id="cancel-btn" style="background: #6c757d; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px;">
+                        Cancel
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(popup);
+            log("Popup added to page");
+            
+            // Add event listeners
+            popup.querySelector('#catalog-btn').onclick = function() {
+                log("🏪 Catalog button clicked");
+                const catalogURL = 'https://wa.me/c/919846297558';
+                log(`Opening catalog: ${catalogURL}`);
+                try {
+                    window.open(catalogURL, '_blank');
+                    log("✅ Catalog opened successfully");
+                } catch (error) {
+                    log(`❌ Error opening catalog: ${error.message}`);
+                }
+                popup.remove();
+                log("Popup closed");
+            };
+            
+            popup.querySelector('#inquiry-btn').onclick = function() {
+                log(`💬 Inquiry button clicked for: ${productName}`);
+                const message = `Hi! I'm interested in the following product:
+
+📦 *Product:* ${productName}
+
+💰 Please provide pricing and availability details.
+📋 I would also like to see your complete catalog.
+
+Thank you!`;
+                const whatsappURL = `https://wa.me/919846297558?text=${encodeURIComponent(message)}`;
+                log(`Opening WhatsApp: ${whatsappURL}`);
+                try {
+                    const opened = window.open(whatsappURL, '_blank');
+                    if (opened) {
+                        log("✅ WhatsApp inquiry opened successfully");
+                    } else {
+                        log("❌ Failed to open WhatsApp - trying fallback");
+                        window.location.href = whatsappURL;
+                    }
+                } catch (error) {
+                    log(`❌ Error opening WhatsApp: ${error.message}`);
+                }
+                popup.remove();
+                log("Popup closed");
+            };
+            
+            popup.querySelector('#cancel-btn').onclick = function() {
+                log("❌ Cancel clicked");
+                popup.remove();
+                log("Popup closed");
+            };
+            
+            // Click outside to close
+            popup.onclick = function(e) {
+                if (e.target === popup) {
+                    log("🖱️ Clicked outside popup");
+                    popup.remove();
+                    log("Popup closed");
+                }
+            };
+            
+            log("✅ Popup created with event listeners");
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            log("🚀 Page loaded successfully");
+            log("📞 WhatsApp Number: +91 9846297558");
+        });
+    </script>
+</body>
+</html>
